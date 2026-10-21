@@ -2,9 +2,9 @@ const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 
-// DATA_DIR zeigt bei Render auf eine dauerhafte Festplatte (Persistent Disk),
-// damit Bestellungen einen Server-Neustart überstehen. Lokal/ohne DATA_DIR
-// wird einfach der data/-Ordner im Projekt verwendet.
+// DATA_DIR zeigt in Produktion (Coolify) auf ein dauerhaftes Volume
+// (/var/data), damit Bestellungen einen Server-Neustart/Deploy überstehen.
+// Lokal/ohne DATA_DIR wird einfach der data/-Ordner im Projekt verwendet.
 const DATA_DIR = process.env.DATA_DIR || __dirname;
 if (!fs.existsSync(DATA_DIR)) {
   fs.mkdirSync(DATA_DIR, { recursive: true });

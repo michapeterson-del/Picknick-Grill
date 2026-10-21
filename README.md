@@ -51,16 +51,24 @@ einem Server reicht das für ein Imbiss-Bestellaufkommen problemlos aus.
 
 ## Deployment (online stellen)
 
-Der Server ist ein normales Node.js/Express-Programm und läuft auf jedem
-Anbieter, der Node.js unterstützt (z. B. Render, Railway, ein eigener
-vServer). Wichtig für den Live-Betrieb:
+Läuft produktiv auf einem eigenen Server (Hetzner) über **Coolify**, erreichbar
+unter `picknick-grill.micha-apps.de`:
 
-1. `ADMIN_PASSWORD` und `SESSION_SECRET` als Umgebungsvariablen setzen
-   (nicht die Beispielwerte verwenden).
-2. `npm install` und `npm start` als Start-Befehl hinterlegen.
-3. Eine eigene Domain (oder Subdomain) auf den Dienst zeigen lassen.
-4. Optional: HTTPS aktivieren (die meisten Hosting-Anbieter machen das
-   automatisch).
+- Coolify ist per GitHub App mit diesem Repo verbunden und baut automatisch
+  neu, sobald auf den Branch `claude/icknick-grill-maps-rl9iua` gepusht wird.
+  Änderungen auf anderen Branches gehen nicht live.
+- Build über Railpack/Nixpacks (Node ≥ 20); `npm start` startet den Server auf
+  `process.env.PORT` (Standard 3000).
+- Umgebungsvariablen (`ADMIN_PASSWORD`, `SESSION_SECRET`, `DATA_DIR`) werden
+  in Coolify gepflegt, nicht im Code oder in `.env`-Dateien.
+- Bestellungen liegen dauerhaft in einem Coolify-Volume unter `/var/data`
+  (siehe `DATA_DIR`). Pfad nicht ändern, ohne vorher Rücksprache zu halten.
+- Läuft hinter einem Reverse-Proxy (Traefik) mit HTTPS; die App selbst sieht
+  intern nur HTTP.
+
+Der Server ist ein normales Node.js/Express-Programm und würde grundsätzlich
+auch auf jedem anderen Node-fähigen Hoster laufen (z. B. Railway, ein anderer
+vServer) – aktuell ist aber Coolify die einzig genutzte Umgebung.
 
 ## Mögliche Erweiterungen (nicht enthalten)
 
